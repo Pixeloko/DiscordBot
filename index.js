@@ -1,7 +1,6 @@
-
-const { Client, Events, GatewayIntentBits, EmbedBuilder, SlashCommandBuilder } = require('discord.js');
+const { Client, Events, GatewayIntentBits } = require('discord.js');
 const { token } = require('./config.json');
-const { MessageEmbed } = require('discord.js');
+const meme = require('./meme.js'); // Assurez-vous que meme.js exporte un tableau ou une chaîne
 
 const client = new Client({ 
     intents: [
@@ -11,30 +10,24 @@ const client = new Client({
     ] 
 });
 
-client.on("ready", () => {
-    console.log("bot opérationnel");
-});
-
 client.once(Events.ClientReady, c => {
-	console.log(`Ready! Logged in as ${c.user.tag}`);
+    console.log(`Bot opérationnel ! Logged in as ${c.user.tag}`);
 });
 
 client.on("messageCreate", message => {
-    console.log(message);
-    if(message.content === "tg"){
-        message.reply("oh hé");
+    if(message.author.bot) return;
+
+    if(message.content === "hello"){
+        message.reply("hello you !");
     }
-});
 
-module.imports = meme.js {
-client.on("messageCreate", message => {
-    console.log(message);
     if(message.content === "meme"){
-        message.reply(meme.js);
+        // Si meme.js exporte une chaîne simple
+        message.reply(meme);
+
+        // Si meme.js exporte un tableau de memes :
+        // message.reply(meme[Math.floor(Math.random() * meme.length)]);
     }
 });
-}
-
-
 
 client.login(token);
